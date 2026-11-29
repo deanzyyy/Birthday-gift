@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #faf8ff;
+  --surface-paper: #fffdfb;
+  --text-main: #302b45;
+  --text-muted: #6b6388;
+  --lavender: #a78bfa;
+  --periwinkle: #a5b4fc;
+  --orchid: #f0abfc;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(167, 139, 250, 0.25);
+  color: #302b45;
+}
+
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+.polaroid-shadow {
+  box-shadow:
+    0 12px 32px -10px rgba(48, 43, 69, 0.14),
+    0 4px 12px -4px rgba(167, 139, 250, 0.12),
+    0 1px 3px rgba(48, 43, 69, 0.06);
+}
+
+.letter-shadow {
+  box-shadow:
+    0 24px 60px -18px rgba(48, 43, 69, 0.12),
+    0 8px 24px -8px rgba(167, 139, 250, 0.16);
+}
+
+.washi-tape {
+  background: linear-gradient(
+    135deg,
+    rgba(221, 214, 254, 0.72) 0%,
+    rgba(199, 210, 254, 0.64) 55%,
+    rgba(245, 208, 254, 0.65) 100%
+  );
+  backdrop-filter: blur(2px);
+  box-shadow: 0 2px 6px rgba(48, 43, 69, 0.08);
+}
+
+@keyframes eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq-1 {
+  animation: eq-bar 0.9s ease-in-out infinite;
+}
+
+.animate-eq-2 {
+  animation: eq-bar 0.7s ease-in-out 0.2s infinite;
+}
+
+.animate-eq-3 {
+  animation: eq-bar 1.05s ease-in-out 0.35s infinite;
+}
+
+/* Falling sakura petals & soft shimmering particles */
+.sakura-petal {
+  position: fixed;
+  top: -8vh;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 2px 4px rgba(244, 114, 182, 0.22));
+}
+
+@keyframes sakuraFallA {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg) rotateY(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(38px, 48vh, 0) rotate(170deg) rotateY(120deg);
+    opacity: 0.78;
+  }
+  90% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(-24px, 108vh, 0) rotate(340deg) rotateY(240deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sakuraFallB {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(25deg) rotateX(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.82;
+  }
+  50% {
+    transform: translate3d(-40px, 50vh, 0) rotate(-145deg) rotateX(120deg);
+    opacity: 0.75;
+  }
+  90% {
+    opacity: 0.68;
+  }
+  100% {
+    transform: translate3d(26px, 108vh, 0) rotate(-310deg) rotateX(220deg);
+    opacity: 0;
+  }
+}
+
+.sakura-fall-a {
+  animation: sakuraFallA linear infinite;
+}
+
+.sakura-fall-b {
+  animation: sakuraFallB linear infinite;
+}
+
+.sparkle-mote {
+  position: fixed;
+  border-radius: 9999px;
+  will-change: transform, opacity;
+  animation: sparkleFloat ease-in-out infinite;
+}
+
+@keyframes sparkleFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(6px, -16px, 0) scale(1.25);
+    opacity: 0.78;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-eq-1,
+  .animate-eq-2,
+  .animate-eq-3 {
+    animation: none;
+  }
+}
